@@ -47,36 +47,12 @@ let package = Package(
             url: "https://github.com/google-ai-edge/flutter_litert/releases/download/tflite-ios-v2.22.0-xnn1/TensorFlowLiteCCoreML-spm.xcframework.zip",
             checksum: "d374521a690d4fee26317ce8a3a6e39ff52da349378637c01773c0d8011b7377"
         ),
-        // LiteRT Next runtime + Metal accelerator (CompiledModel API). These
-        // are the same conventional framework-wrapped xcframeworks the
-        // CocoaPods channel ships (built by
-        // scripts/wrap_litert_ios_frameworks.sh). Earlier releases shipped
-        // library-type xcframeworks holding bare dylibs so that LiteRT's
-        // GPU-plugin file-name scan (`libLiteRtMetalAccelerator.dylib`) would
-        // work, but Xcode embeds those as loose dylibs in the app's
-        // Frameworks/ directory, and App Store validation rejects that bundle
-        // shape (ITMS-90426, issue #15). The framework rename breaks the
-        // file-name scan, so the flutter_litert_gpu_shim target exports
-        // LiteRtRegisterGpuAccelerator, which the runtime finds through its
-        // RTLD_DEFAULT registration probe instead.
-        .binaryTarget(
-            name: "LiteRt",
-            url: "https://github.com/google-ai-edge/flutter_litert/releases/download/litert-ios-v2.4.1/LiteRt-spm.xcframework.zip",
-            checksum: "4b0e4d0ba83c9228587d0e2a4520a4b945903ffc7b12be7be1317978c4775da4"
-        ),
-        .binaryTarget(
-            name: "LiteRtMetalAccelerator",
-            url: "https://github.com/google-ai-edge/flutter_litert/releases/download/litert-ios-v2.4.1/LiteRtMetalAccelerator-spm.xcframework.zip",
-            checksum: "e0f5998031a02d595a60e91bcfcbb13e57ee999a5890a5f4470be18a70bf2a1d"
-        ),
         .target(
             name: "flutter_litert",
             dependencies: [
                 .target(name: "TensorFlowLiteC"),
                 .target(name: "TensorFlowLiteCMetal"),
                 .target(name: "TensorFlowLiteCCoreML"),
-                .target(name: "LiteRt"),
-                .target(name: "LiteRtMetalAccelerator"),
                 .target(name: "flutter_litert_delegate_symbols"),
                 .target(name: "flutter_litert_custom_ops"),
                 .target(name: "flutter_litert_gpu_shim"),
